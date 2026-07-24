@@ -79,6 +79,21 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+/* ---------------- Dataset ---------------- */
+/* Rifugi e ristori della guida + bivacchi OpenStreetMap.
+   Ai bivacchi viene assegnata la zona in base al comune, quando noto. */
+const ZONA_BY_COMUNE = {};
+for (const r of RIFUGI_DATA) {
+  if (r.comune) ZONA_BY_COMUNE[normTxt(r.comune)] = r.zona;
+}
+const BIVACCHI = (typeof BIVACCHI_DATA !== 'undefined' ? BIVACCHI_DATA : []).map((b) => ({
+  ...b,
+  zona: ZONA_BY_COMUNE[normTxt(b.comune)] || null,
+}));
+const ALL_DATA = RIFUGI_DATA.concat(BIVACCHI);
+
+const BIVACCO_COLOR = '#8a5a2e';
+
 /* ---------------- Stato ---------------- */
 const state = {
   q: '',
@@ -115,7 +130,38 @@ const layers = {
   }),
 };
 layers['Rilievi (OpenTopoMap)'].addTo(map);
-L.control.layers(layers, null, { position: 'topright', collapsed: true }).addTo(map);
+
+/* sentieri: layer vettoriale CAI della guida (cliccabile) + overlay raster con la rete completa */
+const sentieriGroup = L.layerGroup().addTo(map);
+const waymarked = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', {
+  maxZoom: 18,
+  opacity: 0.8,
+  attribution: '© <a href="https://www.waymarkedtrails.org">Waymarked Trails</a> (CC-BY-SA)',
+});
+const layerControl = L.control.layers(layers, {
+  'Rete sentieristica completa': waymarked,
+}, { position: 'topright', collapsed: true }).addTo(map);
+
+fetch('data/sentieri.geojson')
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+  .then((gj) => {
+    if (!gj.features || !gj.features.length) return;
+    L.geoJSON(gj, {
+      style: { color: '#c0392b', weight: 2.2, opacity: 0.85, dashArray: '5 4' },
+      onEachFeature: (f, layer) => {
+        const p = f.properties || {};
+        const titolo = p.ref ? `Sentiero ${esc(p.ref)}` : esc(p.name || 'Sentiero');
+        const sotto = p.ref && p.name ? `<div class="popup-meta">${esc(p.name)}</div>` : '';
+        layer.bindPopup(
+          `<div class="popup-name">${titolo}</div>${sotto}` +
+          `<div class="popup-meta"><a href="${p.osm}" target="_blank" rel="noopener">Dettagli su OpenStreetMap</a></div>`,
+          { closeButton: false }
+        );
+      },
+    }).addTo(sentieriGroup);
+    layerControl.addOverlay(sentieriGroup, 'Sentieri della guida');
+  })
+  .catch(() => { /* sentieri non disponibili: la mappa resta usabile */ });
 
 const cluster = L.markerClusterGroup({
   maxClusterRadius: 42,
@@ -130,18 +176,28 @@ map.addLayer(cluster);
 
 const markersById = new Map();
 
+function popupMeta(r) {
+  if (r.tipo === 'bivacco') {
+    return `${r.altitudine ? r.altitudine + ' m · ' : ''}Bivacco non custodito${r.postiLetto ? ` · ${r.postiLetto} posti` : ''}`;
+  }
+  return `${r.altitudine} m · ${esc(r.zona)}${r.postiLetto ? ` · ${r.postiLetto} letti` : ''}`;
+}
+
 function makeMarker(r) {
-  const color = ZONE_COLORS[r.zona] || '#2e6b4e';
+  const isBiv = r.tipo === 'bivacco';
+  const color = ZONE_COLORS[r.zona] || (isBiv ? BIVACCO_COLOR : '#2e6b4e');
   const icon = L.divIcon({
     className: '',
-    html: `<div class="rif-marker ${r.tipo === 'ristoro' ? 'ristoro' : ''}" data-id="${r.id}" style="--m-color:${color}"></div>`,
+    html: isBiv
+      ? `<div class="biv-marker" data-id="${r.id}" style="--m-color:${color}"></div>`
+      : `<div class="rif-marker ${r.tipo === 'ristoro' ? 'ristoro' : ''}" data-id="${r.id}" style="--m-color:${color}"></div>`,
     iconSize: [15, 15],
     iconAnchor: [7.5, 7.5],
   });
   const m = L.marker([r.lat, r.lng], { icon, title: r.nome, riseOnHover: true });
   m.bindPopup(`
     <div class="popup-name">${esc(r.nome)}</div>
-    <div class="popup-meta">${r.altitudine} m · ${esc(r.zona)}${r.postiLetto ? ` · ${r.postiLetto} letti` : ''}</div>
+    <div class="popup-meta">${popupMeta(r)}</div>
     <button class="popup-btn" data-open="${r.id}">Apri la scheda</button>
   `, { closeButton: false, offset: [0, -6] });
   return m;
@@ -161,8 +217,14 @@ function matches(r) {
     const hay = normTxt([r.nome, r.accesso, r.comune, r.localita, r.valle, r.zona].filter(Boolean).join(' '));
     if (!hay.includes(normTxt(state.q))) return false;
   }
-  if (state.zone.size && !state.zone.has(r.zona)) return false;
   if (state.tipo !== 'tutti' && r.tipo !== state.tipo) return false;
+  // bivacchi: solo filtri zona e quota (gli altri riguardano strutture custodite)
+  if (r.tipo === 'bivacco') {
+    if (state.zone.size && (!r.zona || !state.zone.has(r.zona))) return false;
+    if (r.altitudine != null && (r.altitudine < state.altMin || r.altitudine > state.altMax)) return false;
+    return true;
+  }
+  if (state.zone.size && !state.zone.has(r.zona)) return false;
   if (r.altitudine < state.altMin || r.altitudine > state.altMax) return false;
   if (state.lettiMin > 0 && (r.postiLetto || 0) < state.lettiMin) return false;
   const min = minutiDi(r.tempoCammino);
@@ -177,7 +239,7 @@ function matches(r) {
 function sortRifugi(list) {
   const by = {
     nome: (a, b) => a.nome.localeCompare(b.nome, 'it'),
-    altitudine: (a, b) => b.altitudine - a.altitudine,
+    altitudine: (a, b) => (b.altitudine || 0) - (a.altitudine || 0),
     letti: (a, b) => (b.postiLetto || 0) - (a.postiLetto || 0),
     cammino: (a, b) => (minutiDi(a.tempoCammino) ?? 999) - (minutiDi(b.tempoCammino) ?? 999),
   };
@@ -185,8 +247,26 @@ function sortRifugi(list) {
 }
 
 /* ---------------- Render ---------------- */
+function cardBivacco(r) {
+  const color = ZONE_COLORS[r.zona] || BIVACCO_COLOR;
+  return `
+  <li class="card ${state.selectedId === r.id ? 'selected' : ''}" data-id="${r.id}" style="--chip-color:${color}">
+    <div class="card-top">
+      <div>
+        <div class="card-name"><span class="tipo-bivacco">Bivacco</span> ${esc(r.nome)}</div>
+        <div class="card-place">${esc(r.comune || 'Non custodito')}</div>
+      </div>
+      <span class="card-zone">${esc(r.zona || 'Bivacco')}</span>
+    </div>
+    <div class="card-stats">
+      <span class="stat">${ICONS.quota}<b>${r.altitudine ?? '—'}</b>&nbsp;m</span>
+      <span class="stat">${ICONS.letti}<b>${fmtLetti(r.postiLetto)}</b>&nbsp;posti</span>
+    </div>
+  </li>`;
+}
+
 function render() {
-  const filtered = sortRifugi(RIFUGI_DATA.filter(matches));
+  const filtered = sortRifugi(ALL_DATA.filter(matches));
 
   // markers
   cluster.clearLayers();
@@ -198,13 +278,14 @@ function render() {
   cluster.addLayers(ms);
 
   // count
-  $('#count').textContent = filtered.length === RIFUGI_DATA.length
-    ? `${RIFUGI_DATA.length} rifugi e ristori`
-    : `${filtered.length} di ${RIFUGI_DATA.length} rifugi`;
+  $('#count').textContent = filtered.length === ALL_DATA.length
+    ? `${ALL_DATA.length} strutture`
+    : `${filtered.length} di ${ALL_DATA.length} strutture`;
 
   // list
   const ul = $('#list');
   ul.innerHTML = filtered.map((r) => {
+    if (r.tipo === 'bivacco') return cardBivacco(r);
     const color = ZONE_COLORS[r.zona] || '#2e6b4e';
     const flags = [];
     if (oggiAperto(r)) flags.push('<span class="flag open">Aperto oggi</span>');
@@ -240,7 +321,7 @@ function render() {
 
 /* ---------------- Selezione e dettaglio ---------------- */
 function select(id, { fromMap = false, pan = true } = {}) {
-  const r = RIFUGI_DATA.find((x) => x.id === id);
+  const r = ALL_DATA.find((x) => x.id === id);
   if (!r) return;
   state.selectedId = id;
   history.replaceState(null, '', '#' + id);
@@ -253,7 +334,7 @@ function select(id, { fromMap = false, pan = true } = {}) {
   }
 
   markersById.forEach((m, k) => {
-    const el = m.getElement()?.querySelector('.rif-marker');
+    const el = m.getElement()?.querySelector('.rif-marker, .biv-marker');
     if (el) el.classList.toggle('selected', k === id);
   });
 
@@ -267,7 +348,42 @@ function flagHtml(cond, icon, label, cls = '') {
   return `<span class="d-flag ${cond ? 'on' : ''} ${cls}" title="${esc(label)}">${icon}${esc(label)}</span>`;
 }
 
+function openDetailBivacco(r) {
+  $('#detail').innerHTML = `
+    <div class="detail-hero">
+      <button class="detail-close" id="detailClose" aria-label="Chiudi">✕</button>
+      <div class="detail-hero-text">
+        <div class="d-zone">Bivacco non custodito${r.zona ? ' · ' + esc(r.zona) : ''}</div>
+        <h2>${esc(r.nome)}</h2>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="d-stats">
+        <div class="d-stat"><div class="v">${r.altitudine ?? '—'}</div><div class="k">quota m</div></div>
+        <div class="d-stat"><div class="v">${fmtLetti(r.postiLetto)}</div><div class="k">posti</div></div>
+      </div>
+
+      <div class="d-section">
+        <h3>Il bivacco</h3>
+        <div class="d-desc">Struttura non custodita: i posti sono liberi fino a esaurimento. Porta sacco a pelo, acqua, cibo e tutto il necessario per la notte, e lascia il posto in ordine.</div>
+      </div>
+
+      <div class="d-actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}" target="_blank" rel="noopener">${ICONS.pin}Indicazioni</a>
+        <a class="btn btn-ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${ICONS.ext}Scheda OSM</a>
+      </div>
+
+      <p class="d-note">Posizione e dati da OpenStreetMap (© contributor, ODbL): verifica sempre le condizioni del bivacco e del meteo prima di partire.</p>
+    </div>
+  `;
+
+  $('#detail').hidden = false;
+  $('#detailOverlay').hidden = false;
+  $('#detailClose').addEventListener('click', closeDetail);
+}
+
 function openDetail(r) {
+  if (r.tipo === 'bivacco') return openDetailBivacco(r);
   const color = ZONE_COLORS[r.zona] || '#2e6b4e';
   const tel = telefonoPrincipale(r);
   const aperto = oggiAperto(r);
@@ -355,7 +471,7 @@ function closeDetail() {
   state.selectedId = null;
   history.replaceState(null, '', location.pathname);
   document.querySelectorAll('.card.selected').forEach((c) => c.classList.remove('selected'));
-  markersById.forEach((m) => m.getElement()?.querySelector('.rif-marker')?.classList.remove('selected'));
+  markersById.forEach((m) => m.getElement()?.querySelector('.rif-marker, .biv-marker')?.classList.remove('selected'));
 }
 
 /* ---------------- Init UI ---------------- */
@@ -378,7 +494,9 @@ function initLegend() {
     `<div class="legend-row"><span class="legend-dot" style="background:${c}"></span>${esc(z)}</div>`).join('');
   $('#legend').innerHTML = `
     <div class="legend-title">Zone</div>${rows}
-    <div class="legend-row" style="margin-top:6px"><span class="legend-dot sq" style="background:#8a968e"></span>quadrato = ristoro</div>`;
+    <div class="legend-row" style="margin-top:6px"><span class="legend-dot sq" style="background:#8a968e"></span>quadrato = ristoro</div>
+    <div class="legend-row"><span class="legend-tri" style="background:${BIVACCO_COLOR}"></span>triangolo = bivacco</div>
+    <div class="legend-row"><span class="legend-line"></span>sentiero CAI (cliccabile)</div>`;
 }
 
 function fmtMinutiLabel(min) {
@@ -506,13 +624,13 @@ function init() {
 
   render();
 
-  const bounds = L.latLngBounds(RIFUGI_DATA.map((r) => [r.lat, r.lng]));
+  const bounds = L.latLngBounds(ALL_DATA.filter((r) => r.lat).map((r) => [r.lat, r.lng]));
   map.fitBounds(bounds.pad(0.08));
 
   // deep link #id
   if (location.hash.length > 1) {
     const id = location.hash.slice(1);
-    if (RIFUGI_DATA.some((r) => r.id === id)) select(id);
+    if (ALL_DATA.some((r) => r.id === id)) select(id);
   }
 }
 

@@ -386,6 +386,7 @@ input, select { font: inherit; color: inherit; }
   line-height: 1.2;
 }
 .card-name .tipo-ristoro { color: var(--amber); }
+.card-name .tipo-bivacco { color: #8a5a2e; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; font-weight: 700; }
 .card-zone {
   flex: none;
   font-size: 10.5px;
@@ -462,6 +463,18 @@ input, select { font: inherit; color: inherit; }
 }
 .rif-marker.ristoro { border-radius: 4px; }
 
+/* bivacco: triangolo */
+.biv-marker {
+  width: 15px; height: 15px;
+  background: var(--m-color, var(--amber));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.35));
+  cursor: pointer;
+  transition: transform .12s;
+}
+.biv-marker:hover { transform: scale(1.25); }
+.biv-marker.selected { transform: scale(1.55); }
+
 .marker-cluster-custom {
   background: color-mix(in srgb, var(--green) 78%, transparent);
   border: 3px solid rgba(255,255,255,.85);
@@ -515,6 +528,8 @@ input, select { font: inherit; color: inherit; }
 .legend-row { display: flex; align-items: center; gap: 7px; margin-top: 3px; }
 .legend-dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
 .legend-dot.sq { border-radius: 3px; }
+.legend-tri { width: 12px; height: 12px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.legend-line { width: 16px; height: 0; border-top: 2.5px dashed #c0392b; }
 
 /* ---------------- Detail panel ---------------- */
 .detail-overlay {

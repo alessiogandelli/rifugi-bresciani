@@ -95,8 +95,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (quasi tutti i giorni)",
-    "lat": 45.980972,
-    "lng": 10.193694
+    "lat": 45.981002,
+    "lng": 10.193639
   },
   {
     "id": "san-fermo",
@@ -263,8 +263,8 @@
       ]
     },
     "apertura": "Mag (weekend), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (quasi tutti i giorni)",
-    "lat": 45.959481,
-    "lng": 10.169317
+    "lat": 45.959339,
+    "lng": 10.169546
   },
   {
     "id": "baita-iseo",
@@ -444,8 +444,8 @@
       ]
     },
     "apertura": "Mag (quasi tutti i giorni), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (quasi tutti i giorni), Nov (weekend), Dic (weekend)",
-    "lat": 46.020181,
-    "lng": 10.305219
+    "lat": 46.023484,
+    "lng": 10.304678
   },
   {
     "id": "campione",
@@ -673,8 +673,8 @@
       ]
     },
     "apertura": "Gen (quasi tutti i giorni), Feb (quasi tutti i giorni), Mar (quasi tutti i giorni), Apr (quasi tutti i giorni), Mag (quasi tutti i giorni), Giu (quasi tutti i giorni), Ago (ogni giorno), Set (quasi tutti i giorni), Ott (quasi tutti i giorni), Nov (quasi tutti i giorni), Dic (quasi tutti i giorni)",
-    "lat": 46.033333,
-    "lng": 10.257361
+    "lat": 46.033378,
+    "lng": 10.257409
   },
   {
     "id": "torsoleto",
@@ -797,8 +797,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 46.086194,
-    "lng": 10.231806
+    "lat": 46.086268,
+    "lng": 10.231803
   },
   {
     "id": "alpini-di-campovecchio",
@@ -928,8 +928,8 @@
       ]
     },
     "apertura": "Mag (quasi tutti i giorni), Giu (quasi tutti i giorni), Ago (ogni giorno), Set (quasi tutti i giorni)",
-    "lat": 46.144028,
-    "lng": 10.192722
+    "lat": 46.143906,
+    "lng": 10.192623
   },
   {
     "id": "val-brandet",
@@ -1365,8 +1365,8 @@
       ]
     },
     "apertura": "Mag (quasi tutti i giorni), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (quasi tutti i giorni), Nov (weekend)",
-    "lat": 46.326944,
-    "lng": 10.473611
+    "lat": 46.326874,
+    "lng": 10.473731
   },
   {
     "id": "bozzi-a",
@@ -1504,7 +1504,7 @@
     },
     "apertura": "Mag (weekend), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno)",
     "lat": 46.303056,
-    "lng": 10.570556
+    "lng": 10.569538
   },
   {
     "id": "petitpierre",
@@ -1625,8 +1625,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 46.241986,
-    "lng": 10.518765
+    "lat": 46.241996,
+    "lng": 10.51873
   },
   {
     "id": "garibaldi",
@@ -1752,8 +1752,8 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 46.179481,
-    "lng": 10.49499
+    "lat": 46.179445,
+    "lng": 10.495019
   },
   {
     "id": "malga-di-mezzo",
@@ -1930,7 +1930,7 @@
     },
     "apertura": "Mag (weekend), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (ogni giorno)",
     "lat": 46.189472,
-    "lng": 10.466778
+    "lng": 10.466736
   },
   {
     "id": "aviolo-sandro-occhi",
@@ -2062,8 +2062,8 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 46.197697,
-    "lng": 10.41499
+    "lat": 46.197646,
+    "lng": 10.414834
   },
   {
     "id": "malga-stain",
@@ -2171,8 +2171,8 @@
       ]
     },
     "apertura": "Mag (weekend), Giu (ogni giorno), Ago (ogni giorno)",
-    "lat": 46.17028,
-    "lng": 10.380575
+    "lat": 46.170386,
+    "lng": 10.381026
   },
   {
     "id": "val-malga",
@@ -2394,8 +2394,8 @@
       ]
     },
     "apertura": "Apr (ogni giorno), Mag (ogni giorno), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (quasi tutti i giorni)",
-    "lat": 46.132014,
-    "lng": 10.387959
+    "lat": 46.135821,
+    "lng": 10.379976
   },
   {
     "id": "premassone",
@@ -2580,8 +2580,8 @@
       ]
     },
     "apertura": "Mag (ogni giorno), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (quasi tutti i giorni)",
-    "lat": 46.129125,
-    "lng": 10.426561
+    "lat": 46.126454,
+    "lng": 10.418228
   },
   {
     "id": "baitone",
@@ -2628,8 +2628,8 @@
         "sentiero": "N.1"
       }
     ],
-    "lat": 46.140876,
-    "lng": 10.431463
+    "lat": 46.140816,
+    "lng": 10.431533
   },
   {
     "id": "tonolini",
@@ -2775,8 +2775,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (ogni giorno), Ott (weekend)",
-    "lat": 46.150454,
-    "lng": 10.4403
+    "lat": 46.150425,
+    "lng": 10.440299
   },
   {
     "id": "gnutti-serafino",
@@ -3029,8 +3029,8 @@
       ]
     },
     "apertura": "Mag (weekend), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (ogni giorno)",
-    "lat": 46.123649,
-    "lng": 10.501809
+    "lat": 46.123608,
+    "lng": 10.501797
   },
   {
     "id": "stella-alpina-fabrezza",
@@ -3193,8 +3193,8 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (weekend)",
-    "lat": 46.083056,
-    "lng": 10.496667
+    "lat": 46.083343,
+    "lng": 10.496677
   },
   {
     "id": "baita-adame",
@@ -3312,8 +3312,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (quasi tutti i giorni)",
-    "lat": 46.102812,
-    "lng": 10.519146
+    "lat": 46.102722,
+    "lng": 10.519171
   },
   {
     "id": "de-marie",
@@ -3581,8 +3581,8 @@
       ]
     },
     "apertura": "Gen (quasi tutti i giorni), Feb (quasi tutti i giorni), Mar (quasi tutti i giorni), Apr (quasi tutti i giorni), Mag (quasi tutti i giorni), Giu (ogni giorno), Lug (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (ogni giorno)",
-    "lat": 46.020392,
-    "lng": 10.403463
+    "lat": 46.020363,
+    "lng": 10.403434
   },
   {
     "id": "colombe",
@@ -3774,8 +3774,8 @@
       ]
     },
     "apertura": "Gen (quasi tutti i giorni), Feb (quasi tutti i giorni), Mar (quasi tutti i giorni), Apr (weekend), Mag (quasi tutti i giorni), Giu (quasi tutti i giorni), Lug (ogni giorno), Ago (ogni giorno), Set (weekend)",
-    "lat": 46.044545,
-    "lng": 10.384389
+    "lat": 46.044568,
+    "lng": 10.384342
   },
   {
     "id": "maria-e-franco",
@@ -3905,8 +3905,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 46.023944,
-    "lng": 10.465125
+    "lat": 46.023936,
+    "lng": 10.465117
   },
   {
     "id": "tita-secchi",
@@ -4050,8 +4050,8 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno)",
-    "lat": 45.95272,
-    "lng": 10.442752
+    "lat": 45.952684,
+    "lng": 10.442688
   },
   {
     "id": "passo-crocedomini",
@@ -4427,8 +4427,8 @@
       ]
     },
     "apertura": "Gen (quasi tutti i giorni), Feb (quasi tutti i giorni), Mar (quasi tutti i giorni), Apr (quasi tutti i giorni), Mag (quasi tutti i giorni), Giu (ogni giorno), Ago (ogni giorno), Set (quasi tutti i giorni), Ott (quasi tutti i giorni), Nov (quasi tutti i giorni), Dic (quasi tutti i giorni)",
-    "lat": 45.916415,
-    "lng": 10.394633
+    "lat": 45.916398,
+    "lng": 10.394313
   },
   {
     "id": "alpini-monte-cimosco",
@@ -4631,8 +4631,8 @@
       ]
     },
     "apertura": "Giu (quasi tutti i giorni), Ago (ogni giorno), Set (weekend)",
-    "lat": 45.85264,
-    "lng": 10.273245
+    "lat": 45.852627,
+    "lng": 10.27324
   },
   {
     "id": "baita-fontaneto",
@@ -4673,8 +4673,8 @@
         "sentiero": null
       }
     ],
-    "lat": 45.911583,
-    "lng": 10.3565
+    "lat": 45.911614,
+    "lng": 10.356455
   },
   {
     "id": "valdaione",
@@ -5098,8 +5098,8 @@
       ]
     },
     "apertura": "Giu (weekend), Ago (quasi tutti i giorni), Set (quasi tutti i giorni), Ott (quasi tutti i giorni)",
-    "lat": 45.772062,
-    "lng": 10.158528
+    "lat": 45.772093,
+    "lng": 10.158504
   },
   {
     "id": "almici",
@@ -5282,8 +5282,8 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (ogni giorno)",
-    "lat": 45.758287,
-    "lng": 10.162457
+    "lat": 45.758373,
+    "lng": 10.162536
   },
   {
     "id": "piardi",
@@ -5591,8 +5591,8 @@
       ]
     },
     "apertura": "Gen (quasi tutti i giorni), Feb (quasi tutti i giorni), Mar (quasi tutti i giorni), Apr (quasi tutti i giorni), Mag (ogni giorno), Giu (ogni giorno), Ago (ogni giorno), Set (ogni giorno), Ott (ogni giorno), Nov (ogni giorno), Dic (ogni giorno)",
-    "lat": 45.760119,
-    "lng": 10.201667
+    "lat": 45.760093,
+    "lng": 10.201588
   },
   {
     "id": "monte-stino",
@@ -5642,8 +5642,8 @@
       ]
     },
     "apertura": "Gen (weekend)",
-    "lat": 45.763843,
-    "lng": 10.550017
+    "lat": 45.763832,
+    "lng": 10.549986
   },
   {
     "id": "campei-de-sima",
@@ -5908,7 +5908,7 @@
       ]
     },
     "apertura": "Giu (ogni giorno), Ago (ogni giorno), Set (quasi tutti i giorni)",
-    "lat": 45.677944,
-    "lng": 10.557028
+    "lat": 45.67799,
+    "lng": 10.557008
   }
 ]

@@ -1,0 +1,49 @@
+REPORT COORDINATE RIFUGI — fonte OpenStreetMap (tools/fetch_osm.py)
+
+Laeng                               OSM              45.980972,10.193694 -> 45.981002,10.193639         5 m  Rifugio Gualtiero Laeng
+San Fermo                           OSM              45.959481,10.169317 -> 45.959339,10.169546        24 m  Rifugio San Fermo
+Baita Iseo                          OSM              46.020181,10.305219 -> 46.023484,10.304678       370 m  Rifugio Baita Iseo
+Campione                            OSM              46.033333,10.257361 -> 46.033378,10.257409         6 m  Rifugio Campione
+Torsoleto                           OSM              46.086194,10.231806 -> 46.086268,10.231803         8 m  Rifugio Torsoleto
+Alpini di Campovecchio              OSM              46.144028,10.192722 -> 46.143906,10.192623        16 m  Rifugio Alpini
+Val Brandet                         NESSUN MATCH     46.137761,10.219839 -> 46.137761,10.219839              
+Al Lago del Mortirolo               NESSUN MATCH     46.240385,10.305036 -> 46.240385,10.305036              
+Mola                                NESSUN MATCH      46.195875,10.29938 -> 46.195875,10.29938               
+Valmalza                            OSM              46.326944,10.473611 -> 46.326874,10.473731        12 m  Rifugio Valmalza
+Bozzi                               OSM              46.303056,10.570556 -> 46.303056,10.569538        78 m  Rifugio Angelino Bozzi
+Petitpierre al Corno d'Aola         OSM              46.241986,10.518765 -> 46.241996,10.51873          3 m  Rifugio Petitpierre al Corno d'Aola
+Garibaldi                           OSM               46.179481,10.49499 -> 46.179445,10.495019         5 m  Rifugio Giuseppe Garibaldi
+Malga di Mezzo                      OSM              46.189472,10.466778 -> 46.189472,10.466736         3 m  Rifugio Malga di Mezzo
+Sandro Occhi all'Aviolo             OSM               46.197697,10.41499 -> 46.197646,10.414834        13 m  Rifugio Sandro Occhi all'Aviolo
+Malga Stain                         OSM               46.17028,10.380575 -> 46.170386,10.381026        37 m  Rifugio Malga Stain
+Val Malga                           OSM              46.132014,10.387959 -> 46.135821,10.379976       747 m  Rifugio Val Malga
+Premassone                          OSM              46.129125,10.426561 -> 46.126454,10.418228       708 m  Rifugio Premassone
+Baitone                             OSM              46.140876,10.431463 -> 46.140816,10.431533         9 m  Rifugio Baitone
+Tonolini                            OSM                46.150454,10.4403 -> 46.150425,10.440299         3 m  Rifugio Franco Tonolini
+Gnutti Serafino                     NESSUN MATCH     46.131293,10.453877 -> 46.131293,10.453877              
+Loa - Ai Caduti di Tutte le Guerre  MANUALE          46.102835,10.337392 -> 46.102835,10.337392              
+Prudenzini                          OSM              46.123649,10.501809 -> 46.123608,10.501797         5 m  Rifugio Paolo Prudenzini
+Stella Alpina                       MANUALE          46.094432,10.436935 -> 46.094432,10.436935              
+Città di Lissone                    OSM              46.083056,10.496667 -> 46.083343,10.496677        32 m  Rifugio Città di Lissone
+Baita Adamè                         OSM              46.102812,10.519146 -> 46.102722,10.519171        10 m  Rifugio Baita Adamè
+De Marie                            OSM              46.020392,10.403463 -> 46.020363,10.403434         4 m  Rifugio De Marie al Volano
+Colombè                             OSM              46.044545,10.384389 -> 46.044568,10.384342         4 m  Rifugio Colombè
+Maria e Franco                      OSM              46.023944,10.465125 -> 46.023936,10.465117         1 m  Rifugio Maria e Franco Lomini
+Tita Secchi                         OSM               45.95272,10.442752 -> 45.952684,10.442688         6 m  Rifugio Tita Secchi
+Passo di Crocedomini                NESSUN MATCH     45.907336,10.409766 -> 45.907336,10.409766              
+Tassara - Bazena                    OSM              45.916415,10.394633 -> 45.916398,10.394313        25 m  Rifugio Carlo Tassara
+Alpini Monte Cimosco                NESSUN MATCH     45.843667,10.239028 -> 45.843667,10.239028              
+Elena Tironi a Rosello              OSM               45.85264,10.273245 -> 45.852627,10.27324          2 m  Rifugio Elena Tironi
+Baita Fontaneto                     OSM                45.911583,10.3565 -> 45.911614,10.356455         5 m  Rifugio Baita Fontaneto
+Valdaione                           MANUALE          45.895374,10.351125 -> 45.895374,10.351125              
+Il Bait                             NESSUN MATCH     45.825962,10.193368 -> 45.825962,10.193368              
+Dosso Rotondo                       MANUALE          45.815863,10.216608 -> 45.815863,10.216608              
+Medelet                             OSM              45.772062,10.158528 -> 45.772093,10.158504         4 m  Rifugio Medelet
+Almici                              OSM              45.758287,10.162457 -> 45.758373,10.162536        11 m  Rifugio Almici
+Piardi                              NESSUN MATCH     45.784656,10.221184 -> 45.784656,10.221184              
+Valtrompia                          OSM              45.760119,10.201667 -> 45.760093,10.201588         7 m  Rifugio C.A.I. Valtrompia
+Monte Stino                         OSM              45.763843,10.550017 -> 45.763832,10.549986         3 m  Rifugio Monte Stino
+Campei de Sima - Granata            NESSUN MATCH         45.697778,10.56 -> 45.697778,10.56                  
+Pirlo Giorgio allo Spino            OSM              45.677944,10.557028 -> 45.67799,10.557008          5 m  Rifugio Giorgio Pirlo allo Spino
+
+Aggiornati da OSM: 32 · manuali: 4 · senza match (invariati): 9
